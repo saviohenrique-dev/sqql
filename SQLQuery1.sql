@@ -29,3 +29,41 @@ foreign key (id_categoria) references  categorias (id_categoria),
 foreign key (id_fornecedor)  references fornecedores (id_fornecedor),
 );
 
+
+create table movimentacos(
+id movimentacoes  int primary key identity(1,1),
+id_produto int,
+id_funcionario int,
+tipo_movimentacoes varchar(10),
+quantidade int not null,
+data_movimentacoes date,
+foreign key (id_produto) references produtos (id_produto),
+foreign key (id_funcionarios) references produtos (id_funcionarios),
+check (tipo_movimentacoes) in ('entrada', 'saida'))
+)
+
+
+create table pedidoscompra(
+id_pedido  int primary key identity(1,1),
+id_fornecedor int,
+data_pedido date,
+valor_total decimal(10,2),
+foreign key (id_fornecedor) references fornecedores(id_fornecedor),
+check (valor_total>0)
+)
+
+
+create table itenspedidos(
+id_item int primary key identity(1,1),
+id_pedido int,
+id_produto int,
+quantidade int,
+valor_unitario decimal(10,2),
+foreign key (id_pedido) references pedidoscompra(id_pedido),
+foreign key (id_produto) references produtos(id_produto),
+check (quantidade >0)
+)
+
+
+
+
